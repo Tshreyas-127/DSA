@@ -1,0 +1,126 @@
+//PRN: 250843420062
+//name: shreyas tukrul
+//email: shreyastukrul127@gmail.com
+
+assignment 1:
+
+Question 1: Convert Infix Expression to Postfix (Java)
+
+import java.util.Stack;
+import java.util.Scanner;
+
+public class Infix_To_PostFix {
+
+    // Function to define operator precedence
+    static int precedence(char op) {
+        switch(op) {
+            case '+':
+            case '-': return 1;
+            case '*':
+            case '/': return 2;
+            case '^': return 3;   // highest
+        }
+        return -1;
+    }
+
+    // Main
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter Infix Expression: ");
+        String infix = sc.next();
+        String postfix = "";
+
+        Stack<Character> stack = new Stack<>();
+
+        for (char c : infix.toCharArray()) {
+
+            // If operand → add to postfix
+            if (Character.isLetterOrDigit(c)) {
+                postfix += c;
+            }
+
+            //  If '(' → push to stack
+            else if (c == '(') {
+                stack.push(c);
+            }
+
+            // If ')' → pop until '('
+            else if (c == ')') {
+                while (!stack.isEmpty() && stack.peek() != '(') {
+                    postfix += stack.pop();
+                }
+                stack.pop();   // remove '('
+            }
+
+            // Operator
+            else {
+                while (!stack.isEmpty() && precedence(stack.peek()) >= precedence(c)) {
+                    postfix += stack.pop();
+                }
+                stack.push(c);
+            }
+        }
+
+        //  Pop remaining operators
+        while (!stack.isEmpty()) {
+            postfix += stack.pop();
+        }
+
+        System.out.println("Postfix Expression: " + postfix);
+    }
+}
+
+
+
+
+Question 2: Evaluate Prefix Expression
+import java.util.Stack;
+import java.util.Scanner;
+
+public class Evaluation_of_Prefix {
+
+    // Function to define operator precedence
+    static int applyOp(char op,int a,int b) {
+        switch(op) {
+            case '+': return a+b;
+            case '-': return a-b;
+            case '*': return a*b;
+            case '/': return a/b;
+        }
+        return 0;
+    }
+
+    // Main
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter prefix Expression: ");
+        String prefix = sc.next();
+
+        Stack<Integer> stack = new Stack<>();
+
+        for (int i = prefix.length()-1;i>=0;i--) {
+
+        	char c = prefix.charAt(i);
+        	
+        	
+            // If operand → push to stack
+            if (Character.isLetterOrDigit(c)) {
+                stack.push(c-'0');
+            }
+            
+            // Operator: pop from stack and perform operation
+            else {
+            	 	int opr1=stack.pop();
+            	 	int opr2=stack.pop();
+            	 	int result= applyOp(c,opr1,opr2);
+            	 	stack.push(result);
+            }
+            
+        }
+
+        System.out.println("Result is: "+ stack.pop());
+    }
+}
+
